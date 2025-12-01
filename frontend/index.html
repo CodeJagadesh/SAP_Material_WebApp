@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP ByD Material Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏭 SAP ByD Material Creator</h1>
+            <p class="status">✅ Connected to SAP ByD</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h3>📋 Material ID Format:</h3>
+            <ul>
+                <li>Numeric: 100000-9999999 (6-7 digits)</li>
+                <li>Alphanumeric: A-ZZZZZZZZ (max 20 chars, start with letter)</li>
+            </ul>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('single')">🔹 Single Material</button>
+            <button class="tab-button" onclick="openTab('batch')">📦 Batch Creation</button>
+        </div>
+
+        <!-- Single Material Tab -->
+        <div id="single" class="tab-content active">
+            <form id="singleForm">
+                <div class="form-group">
+                    <label>Material ID:</label>
+                    <input type="text" id="materialId" placeholder="e.g., 100001 or MAT001" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description:</label>
+                    <input type="text" id="description" placeholder="Material description" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Base UoM:</label>
+                    <select id="uom">
+                        <option>Each</option>
+                        <option>Kilogram</option>
+                        <option>Gram</option>
+                        <option>Liter</option>
+                        <option>Meter</option>
+                        <option>Box</option>
+                        <option>Bag</option>
+                        <option>Dozen</option>
+                        <option>Roll</option>
+                        <option>Sheet</option>
+                        <option>Ton</option>
+                        <option>Pound</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Category:</label>
+                    <select id="category">
+                        <option value="FG_1">FG_1 - Finished goods</option>
+                        <option value="RM_1">RM_1 - Raw Materials</option>
+                        <option value="PM_1">PM_1 - Packing Materials</option>
+                        <option value="FA_1">FA_1 - Fixed Asset</option>
+                        <option value="SI_1">SI_1 - Service Items</option>
+                        <option value="SPAR_CONS_1">SPAR_CONS_1 - Stock Spares</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-create">Create Material</button>
+                    <button type="button" class="btn btn-clear" onclick="clearForm()">Clear Form</button>
+                    <button type="button" class="btn btn-sample" onclick="fillSample()">Sample Data</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Batch Creation Tab -->
+        <div id="batch" class="tab-content">
+            <div class="upload-section">
+                <p>Upload CSV file with columns: material_id, description, uom, category</p>
+                
+                <div class="file-upload">
+                    <input type="file" id="csvFile" accept=".csv" onchange="previewCSV()">
+                    <label for="csvFile" class="file-label">📁 Select CSV File</label>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-create" onclick="createBatch()">Create from CSV</button>
+                    <button class="btn btn-clear" onclick="downloadTemplate()">Download Template</button>
+                </div>
+
+                <div class="preview-box">
+                    <h4>Preview:</h4>
+                    <pre id="csvPreview">No file selected</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Console -->
+        <div class="console">
+            <div class="console-header">
+                <h3>📊 Output Console</h3>
+                <button class="btn-small" onclick="clearOutput()">Clear</button>
+            </div>
+            <div id="output" class="console-output">
+                <div class="console-line">==========================================</div>
+                <div class="console-line">SAP ByD Material Creator - Ready</div>
+                <div class="console-line">==========================================</div>
+            </div>
+        </div>
+
+        <!-- Download Results Button -->
+        <div class="button-group">
+            <button class="btn btn-download" onclick="downloadResults()">📥 Download Results</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
