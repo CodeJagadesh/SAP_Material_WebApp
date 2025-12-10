@@ -163,10 +163,15 @@ def create_material_service(material_id, description, uom, category):
 def index():
     return send_from_directory('../frontend', 'index.html')
 
-@app.route('/api/create-material', methods=['POST'])
-def create_material():
-    """Single material creation endpoint."""
+@app.route('/api/create-material-excel', methods=['POST'])
+def create_material_excel():
+    """Excel VBA endpoint - No login required, uses API key instead."""
     try:
+        # Check API key for security
+        api_key = request.headers.get('X-API-Key')
+        if api_key != "YOUR-SECRET-KEY-123":  # Change this!
+            return jsonify({"success": False, "error": "Invalid API key"}), 401
+        
         data = request.json
         material_id = data.get('material_id', '').strip()
         description = data.get('description', '').strip()
